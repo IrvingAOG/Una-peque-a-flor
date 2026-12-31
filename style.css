@@ -1,23 +1,56 @@
-body{
-    margin:0;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    height:100vh;
+
+body {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+
+    /* Fondo romántico */
+    background: linear-gradient(
+        180deg,
+        #fff0f5 0%,
+        #ffe4ec 50%,
+        #ffd6e3 100%
+    );
 }
 
-h1{
-    position:absolute;
-    top:40px;
-    left:50%;
-    transform:translateX(-50%);
-    
-    color:#c71585;
-    font-size:2rem;
-    margin:0;
+/* TÍTULO */
+
+h1 {
+    position: absolute;
+    top: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    color: #c2185b;
+    font-family: Georgia, serif;
+    font-size: 2rem;
+    font-weight: normal;
+    text-align: center;
+
+    margin: 0;
+    width: 90%;
+
+    text-shadow: 2px 2px 5px rgba(194, 24, 91, 0.15);
 }
 
-canvas{
-    border:none;
+/* FLOR */
+
+canvas {
+    border: none;
+    display: block;
+}
+
+/* AJUSTE PARA CELULARES */
+
+@media (max-width: 600px) {
+
+    h1 {
+        top: 35px;
+        font-size: 1.5rem;
+    }
+
 }

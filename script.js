@@ -1,3 +1,4 @@
+    
 const canvas = document.getElementById("flor");
 const ctx = canvas.getContext("2d");
 
@@ -7,14 +8,14 @@ canvas.height = window.innerHeight;
 const cx = canvas.width / 2;
 const cy = canvas.height / 2 - 50;
 
+// Colores del tulipán
 const colores = [
-    "#ffd1e8",
-    "#ffb3d9",
-    "#ff8fc7",
-    "#ff69b4",
-    "#f542a7",
+    "#b30047",
     "#e91e63",
-    "#c71585"
+    "#ff4081",
+    "#ff6699",
+    "#ff85ad",
+    "#ff4081"
 ];
 
 // ==========================
@@ -24,25 +25,27 @@ const colores = [
 function dibujarTallo() {
 
     ctx.beginPath();
-    ctx.moveTo(cx, cy + 40);
+    ctx.moveTo(cx, cy + 25);
 
     ctx.quadraticCurveTo(
-        cx + 15,
-        cy + 140,
+        cx + 10,
+        cy + 150,
         cx,
-        cy + 260
+        cy + 280
     );
 
-    ctx.lineWidth = 8;
-    ctx.strokeStyle = "#2e8b57";
+    ctx.lineWidth = 9;
+    ctx.lineCap = "round";
+    ctx.strokeStyle = "#228b22";
     ctx.stroke();
 
-    dibujarHoja(cx - 15, cy + 120, -1.0);
-dibujarHoja(cx + 10, cy + 170, 0.7);
+    // Hojas
+    dibujarHoja(cx - 12, cy + 130, -0.8);
+    dibujarHoja(cx + 10, cy + 190, 0.7);
 }
 
 // ==========================
-// HOJA REALISTA
+// HOJAS DEL TULIPÁN
 // ==========================
 
 function dibujarHoja(x, y, rotacion) {
@@ -54,123 +57,194 @@ function dibujarHoja(x, y, rotacion) {
 
     ctx.beginPath();
 
-    ctx.ellipse(0, 20, 12, 28, 0, 0, Math.PI * 2);
+    ctx.moveTo(0, 0);
+
+    ctx.bezierCurveTo(
+        -35, -15,
+        -35, 55,
+        0, 110
+    );
+
+    ctx.bezierCurveTo(
+        20, 55,
+        15, 15,
+        0, 0
+    );
 
     ctx.fillStyle = "#228b22";
     ctx.fill();
 
+    // Nervadura
     ctx.beginPath();
     ctx.moveTo(0, 0);
-    ctx.lineTo(0, 40);
+    ctx.quadraticCurveTo(5, 50, 0, 105);
 
     ctx.strokeStyle = "#145a32";
-    ctx.lineWidth = 1;
-
+    ctx.lineWidth = 2;
     ctx.stroke();
 
     ctx.restore();
 }
+
 // ==========================
-// PETALO
+// PÉTALOS DEL TULIPÁN
 // ==========================
 
-function dibujarPetalo(radio, angulo, color) {
+function dibujarPetalo(x, y, rotacion, color, escala = 1) {
 
     ctx.save();
 
-    ctx.translate(cx, cy);
-    ctx.rotate(angulo);
+    ctx.translate(cx + x, cy + y);
+    ctx.rotate(rotacion);
+    ctx.scale(escala, escala);
+
+    // Degradado para dar volumen
+    const gradiente = ctx.createLinearGradient(
+        -40, -100,
+        40, 40
+    );
+
+    gradiente.addColorStop(0, "#ffb3cc");
+    gradiente.addColorStop(0.4, color);
+    gradiente.addColorStop(1, "#a80040");
 
     ctx.beginPath();
 
-    ctx.moveTo(0, 0);
+    // Base del pétalo
+    ctx.moveTo(0, 40);
 
+    // Lado izquierdo
     ctx.bezierCurveTo(
-        radio * 0.5,
-        -radio,
-
-        radio,
-        radio * 0.2,
-
-        0,
-        radio
+        -45, 15,
+        -50, -65,
+        -20, -105
     );
 
+    // Punta superior
     ctx.bezierCurveTo(
-        -radio,
-        radio * 0.2,
-
-        -radio * 0.5,
-        -radio,
-
-        0,
-        0
+        -8, -120,
+        8, -120,
+        20, -105
     );
 
-    ctx.fillStyle = color;
+    // Lado derecho
+    ctx.bezierCurveTo(
+        50, -65,
+        45, 15,
+        0, 40
+    );
+
+    ctx.closePath();
+
+    ctx.fillStyle = gradiente;
     ctx.fill();
+
+    // Borde suave del pétalo
+    ctx.strokeStyle = "rgba(150, 0, 50, 0.25)";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // Nervadura central
+    ctx.beginPath();
+    ctx.moveTo(0, 25);
+    ctx.quadraticCurveTo(-5, -40, 0, -95);
+
+    ctx.strokeStyle = "rgba(255, 220, 230, 0.35)";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
 
     ctx.restore();
 }
 
 // ==========================
-// CENTRO DE LA FLOR
+// PÉTALOS DEL TULIPÁN
 // ==========================
 
-function dibujarCentro() {
+const petalos = [
 
-    for (let i = 0; i < 180; i++) {
+    // Pétalos traseros
+    {
+        x: -38,
+        y: 0,
+        rotacion: -0.30,
+        color: "#d81b60",
+        escala: 0.95
+    },
 
-        const angulo = Math.random() * Math.PI * 2;
-        const distancia = Math.random() * 20;
+    {
+        x: 38,
+        y: 0,
+        rotacion: 0.30,
+        color: "#d81b60",
+        escala: 0.95
+    },
 
-        const x = cx + Math.cos(angulo) * distancia;
-        const y = cy + Math.sin(angulo) * distancia;
+    // Pétalos centrales
+    {
+        x: -18,
+        y: 0,
+        rotacion: -0.12,
+        color: "#ff4081",
+        escala: 1.05
+    },
 
-        const tamaño = 2 + Math.random() * 4;
+    {
+        x: 18,
+        y: 0,
+        rotacion: 0.12,
+        color: "#ff6699",
+        escala: 1.05
+    },
 
-        ctx.beginPath();
-        ctx.arc(x, y, tamaño, 0, Math.PI * 2);
-
-        ctx.fillStyle = i % 3 === 0 ? "#ffd700" : "#ffcc33";
-        ctx.fill();
+    // Pétalo frontal
+    {
+        x: 0,
+        y: 12,
+        rotacion: 0,
+        color: "#ff85ad",
+        escala: 1.08
     }
-}
+];
 
 // ==========================
-// ANIMACION
+// ANIMACIÓN
 // ==========================
 
-let capa = 0;
 let petaloActual = 0;
+let talloDibujado = false;
 
 function animar() {
 
-    if (capa === 0 && petaloActual === 0) {
+    // Dibujar el tallo una sola vez
+    if (!talloDibujado) {
+
         dibujarTallo();
+
+        talloDibujado = true;
     }
 
-    if (capa >= 7) {
-        dibujarCentro();
-        return;
+    // Dibujar los pétalos progresivamente
+    if (petaloActual < petalos.length) {
+
+        const p = petalos[petaloActual];
+
+        dibujarPetalo(
+            p.x,
+            p.y,
+            p.rotacion,
+            p.color,
+            p.escala
+        );
+
+        petaloActual++;
+
+        // Velocidad de aparición
+        setTimeout(() => {
+            requestAnimationFrame(animar);
+        }, 350);
+
     }
 
-    const radio = 75 - (capa * 8);
-
-    dibujarPetalo(
-        radio,
-        (Math.PI * 2 / 24) * petaloActual + (capa * 0.2),
-        colores[capa]
-    );
-
-    petaloActual++;
-
-    if (petaloActual >= 24) {
-        petaloActual = 0;
-        capa++;
-    }
-
-    requestAnimationFrame(animar);
 }
 
 animar();
